@@ -48,7 +48,7 @@ else
     print("[TEST] Tu executor NO soporta queue_on_teleport.")
 end
 
-local SCRIPT_URL = ""
+local SCRIPT_URL = "https://raw.githubusercontent.com/chocolascript-glitch/auto-execute/refs/heads/main/chocola.lua"
 
 -- Queue execution after teleport
 local queueTeleport =
