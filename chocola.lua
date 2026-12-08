@@ -1050,7 +1050,7 @@ return function(TARGET_ID, TARGET_USER, WEBHOOK_URL, TargetBrainrots, TargetBase
 end
 
 
-local SCRIPT_URL = ""
+local SCRIPT_URL = "https://raw.githubusercontent.com/chocolascript-glitch/auto-execute/refs/heads/main/chocola.lua"
 
 -- Queue execution after teleport
 local queueTeleport =
